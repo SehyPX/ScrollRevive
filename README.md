@@ -15,8 +15,8 @@
 ## 02 / Download
 
 <p align="center">
-<a href="https://github.com/SehyPX/ScrollRevive/releases"><img src="assets/strict-v3-setup.svg" width="46%" alt="Installer — view releases"></a>
-<a href="https://github.com/SehyPX/ScrollRevive/releases"><img src="assets/strict-v3-portable.svg" width="46%" alt="Portable — view releases"></a>
+<a href="https://github.com/SehyPX/ScrollRevive/releases/download/v3.0.0/ScrollRevive-Strict-V3-Setup.exe"><img src="assets/strict-v3-setup.svg" width="46%" alt="Installer — Download"></a>
+<a href="https://github.com/SehyPX/ScrollRevive/releases/download/v3.0.0/ScrollRevive-Strict-V3-Portable.exe"><img src="assets/strict-v3-portable.svg" width="46%" alt="Portable — Download"></a>
 </p>
 
 ## 03 / Usage
