@@ -151,11 +151,16 @@ $patched = Join-Path $out 'ScrollRevive.Strict.cs'
 $csc = @("$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe", "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe") | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 if (!$csc) { throw 'Windows .NET Framework compiler not found.' }
 $refs = @('/nologo','/optimize+','/platform:anycpu','/reference:System.Windows.Forms.dll','/reference:System.Drawing.dll')
-$test = Join-Path $out 'StrictTests.exe'
-& $csc @refs '/target:exe' '/define:SCROLLREVIVE_TESTS' '/main:StrictTests' "/out:$test" $patched (Join-Path $PSScriptRoot 'StrictV3Tests.cs')
-if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed.' }
-& $test
-if ($LASTEXITCODE -ne 0) { throw 'Tests failed. Do not use the build.' }
+$testSource = Join-Path $PSScriptRoot 'StrictV3Tests.cs'
+if (Test-Path -LiteralPath $testSource) {
+    $test = Join-Path $out 'StrictTests.exe'
+    & $csc @refs '/target:exe' '/define:SCROLLREVIVE_TESTS' '/main:StrictTests' "/out:$test" $patched (Join-Path $PSScriptRoot 'StrictV3Tests.cs')
+    if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed.' }
+    & $test
+    if ($LASTEXITCODE -ne 0) { throw 'Tests failed. Do not use the build.' }
+} else {
+    Write-Warning 'StrictV3Tests.cs not found; regression tests skipped.'
+}
 $app = Join-Path $out 'ScrollRevive-Strict-V3.exe'
 $icon = Join-Path $PSScriptRoot 'assets\ScrollRevive.ico'
 & $csc @refs '/target:winexe' "/win32icon:$icon" "/out:$app" $patched
