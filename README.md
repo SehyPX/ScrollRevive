@@ -1,3 +1,63 @@
+<p align="center"><img src="assets/strict-v3-banner.svg" alt="ScrollRevive Strict V3 — original by sebvannistel, modifications by SehyPX" width="100%"></p>
+
+<p align="center">Enhanced mouse wheel filtering for persistent encoder faults.</p>
+
+## 01 / What's new
+
+- **Strict direction filtering** — Strict mode is enabled by default, with stronger confirmation of direction changes.
+- **Timing-based confirmation** — rejects short bursts using both tick count and elapsed time.
+- **Post-pause protection** — opposite-direction input is evaluated even after a pause.
+- **Early reversal recovery** — sustained direction changes can be accepted before the lock expires.
+- **Adjustable filtering** — configure lock time, confirmation ticks and confirmation window.
+- **Adaptive mode retained** — the original adaptive filtering remains available.
+- **Updated diagnostics** — shows confirmation settings and blocked-event rates, not a measured hardware error rate.
+
+## 02 / Download
+
+<p align="center">
+<a href="https://github.com/SehyPX/ScrollRevive/releases"><img src="assets/strict-v3-setup.svg" width="46%" alt="Installer — view releases"></a>
+<a href="https://github.com/SehyPX/ScrollRevive/releases"><img src="assets/strict-v3-portable.svg" width="46%" alt="Portable — view releases"></a>
+</p>
+
+## 03 / Usage
+
+1. Launch ScrollRevive-Strict-V3 and select settings in the tray menu.
+2. Start with the settings below, then test your mouse and adjust as needed.
+
+| Setting | Recommended | Available values |
+| :--- | :--- | :--- |
+| Strict lock time | **250 ms** | 100, 150, 175, 250, 325, 400, 600 ms |
+| Strict confirmation ticks | **3** | 2, 3, 4, 5 |
+| Strict confirmation window | **150 ms** | 80, 150, 250 ms |
+
+Higher confirmation requirements can improve stability at the cost of responsiveness. A longer confirmation window allows more time to collect candidate ticks; 80 ms disables early reversal recovery.
+
+## 04 / How it works
+
+ScrollRevive Strict V3 evaluates the direction and timing of scroll events before accepting a new direction. Once established, same-direction input passes normally and clears any pending reversal candidate.
+
+<img src="assets/strict-v3-filtering.svg" width="100%" alt="Illustration of false reversal ticks being suppressed while established direction is preserved">
+
+A candidate must meet the configured tick count within the confirmation window and span at least **35 ms**. During the direction lock, early recovery requires at least **5 consecutive ticks spanning 90 ms**. Candidate ticks that are blocked are discarded, not replayed.
+
+<img src="assets/strict-v3-timing.svg" width="100%" alt="Three ticks within 8 ms are blocked; three spanning 40 ms can confirm a reversal after the lock expires">
+
+With the default settings and an expired direction lock, three ticks spanning 40 ms can confirm a new direction; three within 8 ms cannot. These examples come from the included regression tests; diagrams are illustrations, not benchmark data.
+
+### Limitations
+
+This is a software workaround, not a physical encoder repair. Initial ticks and short or slow intentional reversals may be suppressed. Longer faulty bursts may still be accepted. Confirmation settings are session-local. No new dependencies or networking are introduced by this fork.
+
+### Credits & license
+
+Original project: [sebvannistel/ScrollRevive](https://github.com/sebvannistel/ScrollRevive). Strict V3 modifications by [SehyPX](https://github.com/SehyPX).
+
+Distributed under the original [MIT License](LICENSE).
+
+<p align="center"><img src="assets/strict-v3-footer.svg" width="100%" alt="Imperfect hardware. Refined input."></p>
+
+
+
 # ScrollRevive
 
 <p align="center">
