@@ -162,7 +162,7 @@ if (Test-Path -LiteralPath $testSource) {
     Write-Warning 'StrictV3Tests.cs not found; regression tests skipped.'
 }
 $app = Join-Path $out 'ScrollRevive-Strict-V3.exe'
-$icon = Join-Path $PSScriptRoot 'assets\ScrollRevive.ico'
+$icon = Join-Path $PSScriptRoot 'assets\ScrollRevive-Strict-V3.ico'
 & $csc @refs '/target:winexe' "/win32icon:$icon" "/out:$app" $patched
 if ($LASTEXITCODE -ne 0) { throw 'Application compilation failed.' }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LICENSE') -Destination $out -Force
